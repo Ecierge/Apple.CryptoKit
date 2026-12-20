@@ -18,7 +18,7 @@ public class TestsEntryPoint : iOSApplicationEntryPoint
     protected override void TerminateWithSuccess()
     {
         // Don't call Environment.Exit() - XHarness handles process termination
-        // For MacCatalyst test apps, XHarness monitors test completion and kills the process
+        // XHarness monitors the test completion and stops the app
         Console.WriteLine("TerminateWithSuccess called - letting XHarness handle termination");
         Console.Out.Flush();
     }
