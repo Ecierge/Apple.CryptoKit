@@ -29,6 +29,11 @@ jobs:
             10.x
             8.x
 
+      # The SDK cannot evaluate a project, the FAKE script included, until the workload set that global.json pins is
+      # installed, and the SDK of the runner comes without one. The restore installs it with the workloads of the library
+      - name: Install the workload set that global.json pins
+        run: dotnet workload restore src/Apple.CryptoKit.csproj
+
       - name: Add the GitHub source
         run: dotnet nuget add source --name "github.com" "https://nuget.pkg.github.com/Ecierge/index.json"
 
