@@ -2,11 +2,11 @@
 
 ## Project Details
 
-* .NET bindings of the Apple Keychain for iOS and Mac Catalyst: a C# Objective-C binding project over a native Swift library, built with an F# FAKE script
+* .NET bindings of the Apple Keychain for iOS: a C# Objective-C binding project over a native Swift library, built with an F# FAKE script
 * .NET SDK pinned in #file:'global.json'
 * Common parameters specified in #file:'Directory.Build.props'
 * Central NuGet package version management – versions go in #file:'Directory.Packages.props', not in `.csproj` or `.fsproj` files
-* Build: `dotnet build Apple.CryptoKit.slnx` – needs macOS, Xcode and the `ios` and `maccatalyst` .NET workloads (`dotnet workload restore <project>`). A machine without them cannot build the solution
+* Build: `dotnet build Apple.CryptoKit.slnx` – needs macOS, Xcode and the `ios` .NET workload (`dotnet workload restore <project>`). A machine without it cannot build the solution
 * Build script: `./build.sh <Target>` (`build.cmd` on Windows) runs the FAKE script in `build/`. Without a target it packs the solution
 
 ## Solution Structure
@@ -18,20 +18,19 @@
 ├── src/                                    – the binding library
 │   ├── ApiDefinition.cs                    – the Objective-C API of the native library as C# interfaces
 │   ├── StructsAndEnums.cs                  – the native structs and enums that ApiDefinition.cs uses
-│   ├── Apple.CryptoKit.csproj              – the binding project for iOS and Mac Catalyst
+│   ├── Apple.CryptoKit.csproj              – the binding project for iOS
 │   └── NativeLib/                          – the native library
-│       ├── KeychainStorage/                – the Xcode project (Swift); build-xcframework.sh rebuilds the xcframeworks
-│       ├── KeychainStorage-ios.xcframework
-│       └── KeychainStorage-catalyst.xcframework
+│       ├── KeychainStorage/                – the Xcode project (Swift); build-xcframework.sh rebuilds the xcframework
+│       └── KeychainStorage-ios.xcframework
 └── tests/                                  – tests of the library
 ```
 
 After a change of the native code, run `build-xcframework.sh` in `src/NativeLib/KeychainStorage` and commit the rebuilt
-xcframeworks together with the change of `ApiDefinition.cs`.
+xcframework together with the change of `ApiDefinition.cs`.
 
 ## Libraries in Use
 
-* [.NET for iOS and Mac Catalyst](https://learn.microsoft.com/en-us/dotnet/maui/ios/) – the Objective-C bindings (`ObjcBindingApiDefinition`)
+* [.NET for iOS](https://learn.microsoft.com/en-us/dotnet/maui/ios/) – the Objective-C bindings (`ObjcBindingApiDefinition`)
 * [`XHarness`](https://github.com/dotnet/xharness) – installs and runs the test apps of the mobile platforms
 * [`FAKE`](https://fake.build/) – build and release scripting
 * [`Argu`](https://github.com/fsprojects/Argu) – command-line parsing for build tooling
@@ -238,7 +237,7 @@ module MyTypeExtensions =
 
 ## Testing
 
-* The tests of the mobile platforms are test apps (`OutputType` `Exe`), which XHarness installs and runs on an iOS simulator or on Mac Catalyst. `dotnet test` does not run them.
+* The tests of the mobile platforms are test apps (`OutputType` `Exe`), which XHarness installs and runs on an iOS simulator. `dotnet test` does not run them.
 * Check what a test app needs to run before changing it: the signing and the entitlements decide whether the Keychain accepts its calls.
 
 ## General
