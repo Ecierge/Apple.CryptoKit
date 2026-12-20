@@ -372,11 +372,11 @@ Maintain a single open issue titled `[Repo Assist] Monthly Activity {YYYY}-{MM}`
 
 ## Project-Specific Notes
 
-This is a **C# Objective-C binding project** for iOS and Mac Catalyst with an **F#** build script (see #file:'global.json' for the .NET SDK). Key details:
+This is a **C# Objective-C binding project** for iOS with an **F#** build script (see #file:'global.json' for the .NET SDK). Key details:
 
 - **Repository scripts**: You can use the build script (#file:'build.cmd' / #file:'build.sh') as documented in #file:'README.md'
-- **Build**: `dotnet build Apple.CryptoKit.slnx`. It needs macOS, Xcode and the `ios` and `maccatalyst` .NET workloads, so a runner without them cannot build the solution: say so in the Test Status section instead of leaving the section out
-- **Test**: the test projects are iOS and Mac Catalyst apps that XHarness runs on a simulator; `dotnet test` does not run them
+- **Build**: `dotnet build Apple.CryptoKit.slnx`. It needs macOS, Xcode and the `ios` .NET workload, so a runner without it cannot build the solution: say so in the Test Status section instead of leaving the section out
+- **Test**: the test projects are iOS apps that XHarness runs on a simulator; `dotnet test` does not run them
 - **Code formatting**: After making changes to F# files, always run Fantomas **twice** on the modified files before committing:
   ```text
   dotnet fantomas <changed files>

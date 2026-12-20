@@ -1,10 +1,10 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFrameworks>net10.0-ios;net10.0-maccatalyst</TargetFrameworks>
+    <TargetFrameworks>net10.0-ios</TargetFrameworks>
     <Nullable>enable</Nullable>
     <ImplicitUsings>true</ImplicitUsings>
     <IsBindingProject>true</IsBindingProject>
-    <Description>.NET bindings of the Apple Keychain for iOS and Mac Catalyst with an API like CngKey to create, open and check RSA keys that are stored in the Keychain.</Description>
+    <Description>.NET bindings of the Apple Keychain for iOS with an API like CngKey to create, open and check RSA keys that are stored in the Keychain.</Description>
     <!--
       Enable trim analyzers for class libraries.
       To learn more, see: https://learn.microsoft.com/dotnet/core/deploying/trimming/prepare-libraries-for-trimming
@@ -17,15 +17,8 @@
     <ObjcBindingCoreSource Include="StructsAndEnums.cs" />
   </ItemGroup>
 
-  <ItemGroup Condition="$(TargetFramework.Contains('ios'))">
+  <ItemGroup>
     <NativeReference Include="NativeLib/KeychainStorage-ios.xcframework">
-      <Kind>Framework</Kind>
-      <!-- <SmartLink>False</SmartLink> -->
-    </NativeReference>
-  </ItemGroup>
-
-  <ItemGroup Condition="$(TargetFramework.Contains('maccatalyst'))">
-    <NativeReference Include="NativeLib/KeychainStorage-catalyst.xcframework">
       <Kind>Framework</Kind>
       <!-- <SmartLink>False</SmartLink> -->
     </NativeReference>

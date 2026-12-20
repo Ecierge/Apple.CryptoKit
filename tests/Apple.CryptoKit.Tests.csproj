@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFrameworks>net10.0-ios;net10.0-maccatalyst</TargetFrameworks>
+    <TargetFrameworks>net10.0-ios</TargetFrameworks>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <OutputType>Exe</OutputType>
@@ -18,9 +18,7 @@
     <UseInterpreter>true</UseInterpreter>
     <MtouchInterpreter>all</MtouchInterpreter>
 
-    <!-- The minimum of Mac Catalyst is 17.0 in .NET for Mac Catalyst 27.0; iOS accepts 15.0 -->
-    <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">15.0</SupportedOSPlatformVersion>
-    <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'maccatalyst'">17.0</SupportedOSPlatformVersion>
+    <SupportedOSPlatformVersion>15.0</SupportedOSPlatformVersion>
     <ApplicationId>com.ecierge.apple.cryptokit.tests</ApplicationId>
     <ApplicationTitle>Apple.CryptoKit.Tests</ApplicationTitle>
     <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
@@ -29,23 +27,6 @@
     <!-- The iOS 27.3 workload refuses an app without a UIApplicationSceneManifest (MT7199), because a UIKit app built with the 27.0
          SDK must use the scene lifecycle. The XHarness entry point in Program.cs runs the tests from Main and never starts UIKit -->
     <ValidateSceneManifest>false</ValidateSceneManifest>
-    <!-- A file named Entitlements.plist is picked up by every platform, and on iOS it replaces the generated entitlements, which carry
-         the application identifier and the keychain access group: the Keychain then answers errSecMissingEntitlement (-34018).
-         app-sandbox is a macOS key, so the file has a name of its own and only Mac Catalyst uses it -->
-    <CodesignEntitlements Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'maccatalyst'">Entitlements.MacCatalyst.plist</CodesignEntitlements>
-    <CodesignKey>-</CodesignKey>
-  </PropertyGroup>
-
-  <!-- The Keychain accepts the writes of a Mac Catalyst app only when it is signed with a provisioning profile, which supplies the
-       application identifier. The ad-hoc signing above (CodesignKey -) leaves 6 of 8 tests failing with -34018. A development profile
-       lists the devices it works on, so the signing is a setting of the machine: Signing.local.props is not in the repository and
-       sets ApplicationId, CodesignKey and CodesignProvision for Mac Catalyst (see the README) -->
-  <Import Project="Signing.local.props" Condition="Exists('Signing.local.props')" />
-
-  <!-- SKIP_KEYCHAIN_WRITE_TESTS=true skips the theories that write to the Keychain on Mac Catalyst, where an app without a provisioning
-       profile cannot (see KeychainWriteTheoryAttribute). It is a temporary measure of CI. The iOS simulator is not affected -->
-  <PropertyGroup Condition="'$(SKIP_KEYCHAIN_WRITE_TESTS)' == 'true' And $([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'maccatalyst'">
-    <DefineConstants>$(DefineConstants);SKIP_KEYCHAIN_WRITE_TESTS</DefineConstants>
   </PropertyGroup>
 
   <ItemGroup>

@@ -10,3 +10,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 * Initial implementation of CGN like wrapper around KeychainStorage
 * CI and CD infrastructure
+
+### Removed
+* The Mac Catalyst target. Uno Platform 7 removes Mac Catalyst and runs an app on macOS as the `net10.0-desktop` head

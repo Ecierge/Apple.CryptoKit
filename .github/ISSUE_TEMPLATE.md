@@ -26,5 +26,4 @@ Please provide a description of any known workarounds.
     - [ ] linux [insert flavor/version here]
 * Platform
     - [ ] ios
-    - [ ] maccatalyst
 * Branch or release version:

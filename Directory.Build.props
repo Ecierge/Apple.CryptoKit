@@ -33,10 +33,9 @@ See https://learn.microsoft.com/en-us/visualstudio/msbuild/customize-by-director
   </PropertyGroup>
 
   <PropertyGroup>
-    <!-- .NET for iOS and Mac Catalyst accepts only the Xcode whose major.minor version it was built for. The workload set that
-         global.json pins has 27.1 (iOS) and 27.0 (Mac Catalyst), and both refuse Xcode 27.2 with E0191. They build and run the
-         tests with it, so the check is off until the pinned workloads match the installed Xcode. Pass
-         -p:ValidateXcodeVersion=true to bring it back -->
+    <!-- .NET for iOS accepts only the Xcode whose major.minor version it was built for. The workload set that global.json pins
+         has iOS 27.1, and it refuses Xcode 27.2 with E0191. It builds and runs the tests with it, so the check is off until the
+         pinned workload matches the installed Xcode. Pass -p:ValidateXcodeVersion=true to bring it back -->
     <ValidateXcodeVersion Condition="'$(ValidateXcodeVersion)' == ''">false</ValidateXcodeVersion>
   </PropertyGroup>
 
