@@ -15,7 +15,7 @@ jobs:
       packages: write
     environment:
       name: nuget
-    # The runner image with Xcode 27 (27.1 is the default): the iOS and Mac Catalyst workloads need the SDK of Xcode 27.1
+    # The runner image with Xcode 27 (27.1 is the default): the iOS workload needs the SDK of Xcode 27.1
     runs-on: xcode-27
 
     steps:

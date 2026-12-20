@@ -42,7 +42,7 @@ jobs:
         run: dotnet workload restore src/Apple.CryptoKit.csproj
 
       - name: Restore workloads and dependencies
-        # Restores the .NET workloads of the iOS and Mac Catalyst projects and then the solution; the restore also restores the local tools (see Directory.Build.targets)
+        # Restores the .NET workloads of the iOS projects and then the solution; the restore also restores the local tools (see Directory.Build.targets)
         run: |
           chmod +x ./build.sh
           ./build.sh DotnetRestore

@@ -13,7 +13,7 @@ jobs:
     strategy:
       matrix:
         configuration: [Debug, Release]
-    # The runner image with Xcode 27 (27.1 is the default): the iOS and Mac Catalyst workloads need the SDK of Xcode 27.1
+    # The runner image with Xcode 27 (27.1 is the default): the iOS workload needs the SDK of Xcode 27.1
     runs-on: xcode-27
 
     steps:
@@ -54,12 +54,9 @@ jobs:
           CI: true
           CONFIGURATION: ${{ matrix.configuration }}
           ENABLE_COVERAGE: true
-          # A Mac Catalyst app needs a provisioning profile to write to the Keychain, which the runner does not have yet,
-          # so the tests that write are skipped there until the signing of CI is set up
           # XHarness creates an iPhone 11 Pro for the newest runtime, and the iOS 27.1 runtime of the runner does not support that
           # device (Incompatible device), so the simulator is pinned to the iOS 27.0 runtime
-          XHARNESS_TARGETS: ios-simulator-64_27.0,maccatalyst
-          SKIP_KEYCHAIN_WRITE_TESTS: true
+          XHARNESS_TARGETS: ios-simulator-64_27.0
       - name: Build via Windows
         if: runner.os == 'Windows'
         run: ./build.cmd
