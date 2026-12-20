@@ -20,14 +20,20 @@ Add GitHub Packages feed to your `nuget.config`:
 Requirements:
 
 - macOS with [Xcode](https://developer.apple.com/xcode/), because the library and its tests target iOS and Mac Catalyst
-- the [.NET SDK](https://dotnet.microsoft.com/download) that `global.json` pins
-- the `ios` and `maccatalyst` .NET workloads. The SDK needs write access to its own folder to install them, so use
-  `sudo dotnet workload restore src/Apple.CryptoKit.csproj` when the SDK is installed system-wide. A new SDK feature band has no
-  workloads installed, so restore them again after an SDK update that changes the band (`10.0.4xx` to `10.0.5xx`, for example)
+- the [.NET SDK](https://dotnet.microsoft.com/download) that `global.json` pins, or a newer patch of its feature band (`10.0.4xx`)
+- the `ios` and `maccatalyst` .NET workloads of the workload set that `global.json` pins (`workloadVersion`). The SDK needs
+  write access to its own folder to install them, so run `sudo dotnet workload restore src/Apple.CryptoKit.csproj` in the
+  repository when the SDK is installed system-wide. Until the pinned workload set is installed, the SDK refuses every project
+  of the repository with MSB4242. A workload set belongs to one SDK feature band, so `global.json` keeps the SDK in that band
+  (`rollForward`); move the SDK and the workload set together and restore the workloads again
 
 .NET for iOS and Mac Catalyst accepts only the Xcode whose major and minor version it was built for, and the workloads are
 published some time after Xcode. `Directory.Build.props` therefore turns the check off (`ValidateXcodeVersion`), so the
 workloads of Xcode 27.1 build with a newer Xcode. Pass `-p:ValidateXcodeVersion=true` to bring the check back.
+
+An older Xcode does not work the other way round: the workload set `10.0.405.2` brings .NET for iOS 27.3, which links an app
+only with the SDK of Xcode 27.3 (MT0180). `global.json` therefore pins the workload set as well, so that a new one does not
+reach the build before its Xcode reaches the runner and the developer machines.
 
 Build with the [FAKE](https://fake.build) script in `build/`:
 
