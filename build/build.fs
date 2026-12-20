@@ -243,7 +243,7 @@ let allPublishChecks () = failOnLocalBuild ()
 let disableBinLog (p : MSBuild.CliArguments) = { p with DisableInternalBinLog = true }
 
 /// Empties the directories and creates the missing ones. `Shell.cleanDirs` of FAKE sets the attributes of every file, which
-/// .NET refuses for the symbolic links in the app bundle of Mac Catalyst
+/// .NET refuses for symbolic links
 let cleanDirs (directories : string seq) =
     for directory in directories do
         if IO.Directory.Exists directory then
@@ -366,38 +366,29 @@ let fsharpAnalyzers _ =
         dotnet.fsharpAnalyzer id args
     )
 
-/// The tests are iOS and Mac Catalyst apps. `dotnet test` cannot run them, because its test host cannot start an app,
-/// so XHarness installs each app on its target, runs it and writes the results into the test results directory.
+/// The tests are an iOS app. `dotnet test` cannot run it, because its test host cannot start an app, so XHarness installs
+/// the app on each target, runs it and writes the results into the test results directory.
 let dotnetTest ctx =
     let configuration = string (configuration ctx.Context.AllExecutingTargets)
 
-    // The build puts an app into a folder of its runtime identifier, such as net10.0-ios/iossimulator-arm64
-    let findApp (platform : string) =
+    // The build puts the app into a folder of its runtime identifier, such as net10.0-ios/iossimulator-arm64
+    let app =
         let directory = rootDirectory </> "tests" </> "bin" </> configuration
 
-        if IO.Directory.Exists directory then
-            IO.Directory.EnumerateDirectories (directory, "*.app", IO.SearchOption.AllDirectories)
-            |> Seq.tryFind (fun app ->
-                app.Contains ($"-%s{platform}%c{IO.Path.DirectorySeparatorChar}", StringComparison.Ordinal)
-            )
-        else
-            None
+        let app =
+            if IO.Directory.Exists directory then
+                IO.Directory.EnumerateDirectories (directory, "*.app", IO.SearchOption.AllDirectories)
+                |> Seq.tryFind (fun app -> app.Contains ($"-ios%c{IO.Path.DirectorySeparatorChar}", StringComparison.Ordinal))
+            else
+                None
 
-    // Mac Catalyst is not run by default: the Keychain refuses the calls of an app that is not signed with a provisioning profile
+        app
+        |> Option.defaultWith (fun () -> failwith "The iOS app is not built, run DotnetBuild first")
+
     Environment.environVarOrDefault "XHARNESS_TARGETS" "ios-simulator-64"
     |> String.split ','
     |> List.map String.trim
     |> List.iter (fun target ->
-        let platform =
-            if target.StartsWith ("maccatalyst", StringComparison.Ordinal) then
-                "maccatalyst"
-            else
-                "ios"
-
-        let app =
-            findApp platform
-            |> Option.defaultWith (fun () -> failwithf "The %s app is not built, run DotnetBuild first" platform)
-
         let output = testResultsDir </> target
         Directory.create output
 
