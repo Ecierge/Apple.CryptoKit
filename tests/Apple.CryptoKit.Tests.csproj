@@ -26,6 +26,9 @@
     <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
     <ApplicationVersion>1</ApplicationVersion>
     <GenerateApplicationManifest>true</GenerateApplicationManifest>
+    <!-- The iOS 27.3 workload refuses an app without a UIApplicationSceneManifest (MT7199), because a UIKit app built with the 27.0
+         SDK must use the scene lifecycle. The XHarness entry point in Program.cs runs the tests from Main and never starts UIKit -->
+    <ValidateSceneManifest>false</ValidateSceneManifest>
     <!-- A file named Entitlements.plist is picked up by every platform, and on iOS it replaces the generated entitlements, which carry
          the application identifier and the keychain access group: the Keychain then answers errSecMissingEntitlement (-34018).
          app-sandbox is a macOS key, so the file has a name of its own and only Mac Catalyst uses it -->
